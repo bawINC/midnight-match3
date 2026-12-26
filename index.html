@@ -1139,8 +1139,13 @@ const _se=showEnd;showEnd=function(w){try{if(!inTrain)w?SFX.win():SFX.lose()}cat
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-/* iOS home-screen fit: pin the game to the real visible area (top/bottom 0) and derive width from it */
-(function(){const st=document.createElement('style');st.textContent='html{height:100%!important;overflow:hidden;background:#14170f}body{position:fixed!important;top:0!important;bottom:0!important;height:auto!important;left:50%!important;margin:0!important;width:var(--appW,100vw)!important;transform:translateX(-50%) translateZ(0)!important}';document.head.appendChild(st);
-let busy=false,last='';const f=()=>{if(busy)return;busy=true;try{const h=document.body.offsetHeight||innerHeight,w=Math.round(Math.min(window.innerWidth,h*.4621));document.documentElement.style.setProperty('--appW',w+'px');const k=w+'x'+h;if(k!==last){last=k;window.dispatchEvent(new Event('resize'))}}finally{busy=false}};
-['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>{setTimeout(f,0);setTimeout(f,200);setTimeout(f,700)}));document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(f,100);setTimeout(f,500)}});f();setTimeout(f,100);setTimeout(f,600);setTimeout(f,1500)})();
+/* iOS home-screen fit: in standalone mode size to the full physical screen (the browser-reported viewport is unreliable at launch) */
+(function(){const SA=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+const st=document.createElement('style');st.textContent='html{height:100%!important;overflow:hidden;background:#14170f}body{position:fixed!important;top:0!important;left:50%!important;margin:0!important;transform:translateX(-50%) translateZ(0)!important;width:var(--appW,100vw)!important;height:var(--appH,100dvh)!important;bottom:auto!important}';document.head.appendChild(st);
+let last='';const f=()=>{const sw=Math.min(screen.width,screen.height),sh=Math.max(screen.width,screen.height);
+ let h=SA?sh:Math.round(innerHeight),w0=SA?sw:Math.round(innerWidth);const w=Math.round(Math.min(w0,h*.4621));
+ document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--appW',w+'px');
+ const k=w+'x'+h;if(k!==last){last=k;window.dispatchEvent(new Event('resize'))}};
+['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>{if(ev!=='resize')[0,200,700].forEach(t=>setTimeout(f,t));else f()}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(f,100);setTimeout(f,500)}});f();setTimeout(f,100);setTimeout(f,600)})();
 </script></body></html>
