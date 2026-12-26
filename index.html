@@ -1149,8 +1149,20 @@ let last='';const f=()=>{const sw=Math.min(screen.width,screen.height),sh=Math.m
 ['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>{if(ev!=='resize')[0,200,700].forEach(t=>setTimeout(f,t));else f()}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(f,100);setTimeout(f,500)}});f();setTimeout(f,100);setTimeout(f,600)})();
 
-/* TEMP debug readout (build v7) */
-(function(){const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:99999;background:rgba(0,0,0,.78);color:#8f8;font:11px/1.3 monospace;padding:5px 7px;border-radius:6px;pointer-events:none;white-space:pre';document.body.appendChild(d);
-const u=()=>{const b=document.body.getBoundingClientRect(),v=window.visualViewport||{};d.textContent='build v7 SA='+(navigator.standalone)+'\ninner '+innerWidth+'x'+innerHeight+'\nscreen '+screen.width+'x'+screen.height+'\nvv '+Math.round(v.width)+'x'+Math.round(v.height)+' top'+Math.round(v.offsetTop||0)+'\nclient '+document.documentElement.clientWidth+'x'+document.documentElement.clientHeight+'\nbody '+Math.round(b.left)+','+Math.round(b.top)+' '+Math.round(b.width)+'x'+Math.round(b.height)+'\nappH '+document.documentElement.style.getPropertyValue('--appH')};
+/* TEMP debug readout (build v8) with live layout modes */
+(function(){const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:99999;background:rgba(0,0,0,.82);color:#8f8;font:11px/1.3 monospace;padding:5px 7px;border-radius:6px;white-space:pre';document.body.appendChild(d);
+const t=document.createElement('pre');t.style.cssText='margin:0;pointer-events:none';d.appendChild(t);
+const row=document.createElement('div');row.style.cssText='display:flex;gap:5px;margin-top:5px;flex-wrap:wrap';d.appendChild(row);
+const ms=document.createElement('style');document.head.appendChild(ms);
+const M={
+ '1 inner':()=>'body{height:'+innerHeight+'px!important;width:'+innerWidth+'px!important}',
+ '2 screen':()=>'body{height:'+screen.height+'px!important;width:'+screen.width+'px!important}',
+ '3 inset0':()=>'body{top:0!important;bottom:0!important;height:auto!important;width:100vw!important}',
+ '4 lvh':()=>'body{height:100lvh!important;width:100vw!important}',
+ '5 +62':()=>'body{height:'+(innerHeight+62)+'px!important;width:100vw!important;top:-0px!important}',
+ '6 up62':()=>'body{height:'+screen.height+'px!important;width:100vw!important;top:-62px!important}'};
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k.split(' ')[0];b.style.cssText='font:12px monospace;padding:4px 8px;background:#243;color:#8f8;border:1px solid #8f8;border-radius:4px';b.onclick=ev=>{ev.stopPropagation();ms.textContent=M[k]();window.dispatchEvent(new Event('resize'));cur=k};row.appendChild(b)});
+let cur='default';
+const u=()=>{const b=document.body.getBoundingClientRect(),v=window.visualViewport||{},n=document.getElementById('nav')||document.querySelector('nav'),nr=n?n.getBoundingClientRect():null;t.textContent='build v8 mode '+cur+' SA='+navigator.standalone+'\ninner '+innerWidth+'x'+innerHeight+' screen '+screen.width+'x'+screen.height+'\nvv '+Math.round(v.width)+'x'+Math.round(v.height)+' top'+Math.round(v.offsetTop||0)+' safeT/B '+getComputedStyle(document.documentElement).getPropertyValue('--sat')+'\nbody '+Math.round(b.left)+','+Math.round(b.top)+' '+Math.round(b.width)+'x'+Math.round(b.height)+'\nnav '+(nr?Math.round(nr.top)+'-'+Math.round(nr.bottom):'?')};
 u();setInterval(u,700)})();
 </script></body></html>
