@@ -1138,4 +1138,9 @@ const _lf=lanFloat;lanFloat=function(){SFX.lantern();return _lf.apply(this,argum
 const _se=showEnd;showEnd=function(w){try{if(!inTrain)w?SFX.win():SFX.lose()}catch(e){}return _se.apply(this,arguments)}}
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* iOS home-screen fit: measure the real visible height instead of trusting 100vh/100dvh */
+(function(){const st=document.createElement('style');st.textContent='html,body{height:var(--appH,100%)!important}body{height:var(--appH,100dvh)!important;width:min(100vw,calc(var(--appH,100dvh)*.4621))!important}html{overflow:hidden}';document.head.appendChild(st);
+const f=()=>{const h=Math.round(window.innerHeight||document.documentElement.clientHeight);if(h>200)document.documentElement.style.setProperty('--appH',h+'px')};
+f();['resize','orientationchange','pageshow','focus'].forEach(e=>addEventListener(e,()=>{f();setTimeout(f,150);setTimeout(f,600)}));document.addEventListener('visibilitychange',()=>{if(!document.hidden){f();setTimeout(f,300)}});setTimeout(f,100);setTimeout(f,500);setTimeout(f,1500)})();
 </script></body></html>
