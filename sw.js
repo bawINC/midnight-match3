@@ -1,5 +1,5 @@
 // Bump VERSION whenever index.html changes so phones pick up the update.
-const VERSION='mm3-v9';
+const VERSION='mm3-v10';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION&&x!=='fonts').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
