@@ -1139,8 +1139,8 @@ const _se=showEnd;showEnd=function(w){try{if(!inTrain)w?SFX.win():SFX.lose()}cat
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-/* iOS home-screen fit: measure the real visible height instead of trusting 100vh/100dvh */
-(function(){const st=document.createElement('style');st.textContent='html,body{height:var(--appH,100%)!important}body{height:var(--appH,100dvh)!important;width:min(100vw,calc(var(--appH,100dvh)*.4621))!important}html{overflow:hidden}';document.head.appendChild(st);
-const f=()=>{const h=Math.round(window.innerHeight||document.documentElement.clientHeight);if(h>200)document.documentElement.style.setProperty('--appH',h+'px')};
-f();['resize','orientationchange','pageshow','focus'].forEach(e=>addEventListener(e,()=>{f();setTimeout(f,150);setTimeout(f,600)}));document.addEventListener('visibilitychange',()=>{if(!document.hidden){f();setTimeout(f,300)}});setTimeout(f,100);setTimeout(f,500);setTimeout(f,1500)})();
+/* iOS home-screen fit: pin the game to the real visible area (top/bottom 0) and derive width from it */
+(function(){const st=document.createElement('style');st.textContent='html{height:100%!important;overflow:hidden;background:#14170f}body{position:fixed!important;top:0!important;bottom:0!important;height:auto!important;left:50%!important;margin:0!important;width:var(--appW,100vw)!important;transform:translateX(-50%) translateZ(0)!important}';document.head.appendChild(st);
+let busy=false,last='';const f=()=>{if(busy)return;busy=true;try{const h=document.body.offsetHeight||innerHeight,w=Math.round(Math.min(window.innerWidth,h*.4621));document.documentElement.style.setProperty('--appW',w+'px');const k=w+'x'+h;if(k!==last){last=k;window.dispatchEvent(new Event('resize'))}}finally{busy=false}};
+['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>{setTimeout(f,0);setTimeout(f,200);setTimeout(f,700)}));document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(f,100);setTimeout(f,500)}});f();setTimeout(f,100);setTimeout(f,600);setTimeout(f,1500)})();
 </script></body></html>
