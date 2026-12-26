@@ -1141,7 +1141,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* iOS home-screen fit: in standalone mode size to the full physical screen (the browser-reported viewport is unreliable at launch) */
 (function(){const SA=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
-const st=document.createElement('style');st.textContent='html{height:100%!important;overflow:hidden;background:#14170f}body{position:fixed!important;top:0!important;left:50%!important;margin:0!important;transform:translateX(-50%) translateZ(0)!important;width:var(--appW,100vw)!important;height:var(--appH,100dvh)!important;bottom:auto!important}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='html{background:#14170f;overscroll-behavior:none}body{position:fixed!important;top:0!important;left:50%!important;margin:0!important;transform:translateX(-50%) translateZ(0)!important;width:var(--appW,100vw)!important;height:var(--appH,100dvh)!important;bottom:auto!important}';document.head.appendChild(st);
 let last='';const f=()=>{const sw=Math.min(screen.width,screen.height),sh=Math.max(screen.width,screen.height);
  let h=SA?sh:Math.round(innerHeight),w0=SA?sw:Math.round(innerWidth);const w=Math.round(Math.min(w0,h*.4621));
  document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--appW',w+'px');
